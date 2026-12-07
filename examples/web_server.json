@@ -1,0 +1,11 @@
+{
+  "name": "api-gateway",
+  "http": {
+    "port": 8080,
+    "workers": 4
+  },
+  "limits": {
+    "per_worker": 95,
+    "cache_size": 32
+  }
+}

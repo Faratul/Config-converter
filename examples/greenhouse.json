@@ -1,0 +1,13 @@
+{
+  "name": "Теплица №1",
+  "temperature": {
+    "min": 18,
+    "max": 26,
+    "range": 8
+  },
+  "zones": {
+    "north": 1,
+    "south": 2
+  },
+  "side": 12
+}
