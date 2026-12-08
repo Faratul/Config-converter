@@ -48,7 +48,8 @@ def test_duplicate_key():
 
 def test_single_line_comment():
     """Комментарий до конца строки игнорируется."""
-    assert convert("*> привет\n5") == 5
+    expected = 5
+    assert convert("*> привет\n5") == expected
 
 
 def test_comments_inside_dictionary():

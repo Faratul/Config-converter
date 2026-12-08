@@ -7,17 +7,21 @@ from converter import convert
 
 def test_constant_in_expression():
     """Константа используется в выражении."""
-    assert convert("x <- 5; [+ x 1]") == 6
+    expected = 6
+    assert convert("x <- 5; [+ x 1]") == expected
 
 
 def test_constant_from_expression():
     """Значение константы может быть выражением."""
-    assert convert("a <- [+ 1 2]; [+ a 0]") == 3
+    expected = 3
+    assert convert("a <- [+ 1 2]; [+ a 0]") == expected
 
 
 def test_chain_of_constants():
     """Константа ссылается на ранее объявленную константу."""
-    assert convert("a <- 1; b <- [+ a 1]; c <- [+ b 1]; [+ c 0]") == 3
+    text = "a <- 1; b <- [+ a 1]; c <- [+ b 1]; [+ c 0]"
+    expected = 3
+    assert convert(text) == expected
 
 
 def test_constant_in_dictionary():

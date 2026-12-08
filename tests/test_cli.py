@@ -28,7 +28,8 @@ def test_short_key(monkeypatch, tmp_path):
     output = tmp_path / "out.json"
     monkeypatch.setattr("sys.stdin", io.StringIO("5"))
     assert cli.main(["-o", str(output)]) == 0
-    assert json.loads(output.read_text(encoding="utf-8")) == 5
+    expected = 5
+    assert json.loads(output.read_text(encoding="utf-8")) == expected
 
 
 def test_error_message(monkeypatch, tmp_path, capsys):

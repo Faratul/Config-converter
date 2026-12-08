@@ -32,7 +32,8 @@ def test_sqrt_not_integer():
 
 def test_print_returns_value(capsys):
     """print печатает значение и возвращает его."""
-    assert convert("[+ [print 5] 1]") == 6
+    expected = 6
+    assert convert("[+ [print 5] 1]") == expected
     assert capsys.readouterr().out.strip() == "5"
 
 
